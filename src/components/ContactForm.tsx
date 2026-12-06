@@ -1,62 +1,48 @@
+"use client";
+import { useState, type FormEvent } from "react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
 import { Button } from "./ui/button";
 import { SendEmail } from "./SendEmail";
+import { portfolioConfig } from "@/config/portfolio.config";
 
-const ContactForm = () => {
+export default function ContactForm() {
+  const [pending, setPending] = useState(false);
+  const [result, setResult] = useState<{ success: boolean; message: string } | null>(null);
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (pending) return;
+    const form = event.currentTarget;
+    setPending(true);
+    setResult(null);
+    try {
+      const response = await SendEmail(new FormData(form));
+      setResult(response);
+      if (response.success) form.reset();
+    } catch {
+      setResult({ success: false, message: "Unable to connect. Please try again or email me directly below." });
+    } finally { setPending(false); }
+  }
   return (
-    <div className="w-full">
-      <form
-        action={async (FormData) => {
-          "use server";
-          await SendEmail(FormData);
-        }}
-        className="space-y-6"
-      >
+    <div className="space-y-6">
+      <form onSubmit={submit} className="space-y-6" aria-busy={pending}>
         <div className="space-y-2">
-          <Label htmlFor="name" className="text-sm font-bold uppercase tracking-widest opacity-60 ml-2">Full Name</Label>
-          <Input
-            type="text"
-            name="name"
-            required
-            placeholder="John Doe"
-            className="h-14 rounded-2xl border-white/10 bg-white/5 dark:bg-black/20 backdrop-blur-md focus:ring-primary focus:border-primary transition-all duration-300"
-          />
+          <Label htmlFor="name">Full name</Label>
+          <Input id="name" name="name" autoComplete="name" required maxLength={100} placeholder="Your name" className="h-12 rounded-xl bg-background text-base" />
         </div>
         <div className="space-y-2">
-          <Label htmlFor="email" className="text-sm font-bold uppercase tracking-widest opacity-60 ml-2">Email Address</Label>
-          <Input
-            type="email"
-            name="SenderEmail"
-            required
-            placeholder="john@example.com"
-            className="h-14 rounded-2xl border-white/10 bg-white/5 dark:bg-black/20 backdrop-blur-md focus:ring-primary focus:border-primary transition-all duration-300"
-          />
+          <Label htmlFor="email">Email address</Label>
+          <Input id="email" name="SenderEmail" type="email" autoComplete="email" required maxLength={254} placeholder="you@example.com" className="h-12 rounded-xl bg-background text-base" />
         </div>
         <div className="space-y-2">
-          <Label htmlFor="message" className="text-sm font-bold uppercase tracking-widest opacity-60 ml-2">Your Message</Label>
-          <textarea
-            placeholder="How can I help you?"
-            name="message"
-            required
-            className="resize-none flex min-h-[150px] w-full rounded-[2rem] border border-white/10 bg-white/5 dark:bg-black/20 backdrop-blur-md px-4 py-4 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-300"
-          ></textarea>
+          <Label htmlFor="message">Your message</Label>
+          <textarea id="message" name="message" required minLength={10} maxLength={5000} rows={6} placeholder="Tell me about your project or opportunity."
+            className="w-full resize-y rounded-xl border border-input bg-background p-4 text-base" />
         </div>
-        <Button type="submit" className="w-full h-14 rounded-full text-lg font-bold shadow-2xl hover:scale-[1.02] transition-transform duration-300 bg-primary text-primary-foreground">
-          Send Message
-        </Button>
+        <Button type="submit" disabled={pending} className="w-full h-12 rounded-xl text-base">{pending ? "Sending..." : "Send message"}</Button>
+        <div role="status" aria-live="polite" aria-atomic="true">{result && <p className="rounded-xl border border-border bg-secondary p-4 text-sm">{result.message}</p>}</div>
       </form>
+      <p className="text-base text-muted-foreground">Prefer email? <a className="underline underline-offset-4 break-all" href={`mailto:${portfolioConfig.email}`}>{portfolioConfig.email}</a></p>
     </div>
   );
-};
-
-export default ContactForm;
+}

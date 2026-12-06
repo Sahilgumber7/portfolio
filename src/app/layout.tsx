@@ -21,8 +21,8 @@ const rubik = Rubik({
 export const metadata: Metadata = {
   metadataBase: new URL(portfolioConfig.seo.url),
   title: {
-    default: portfolioConfig.name,
-    template: `%s - ${portfolioConfig.title}`,
+    default: `${portfolioConfig.name} | AI & Full-Stack Engineer`,
+    template: `%s | ${portfolioConfig.name}`,
   },
   description: portfolioConfig.description,
   keywords: portfolioConfig.seo.keywords,
@@ -34,19 +34,17 @@ export const metadata: Metadata = {
     url: portfolioConfig.seo.url,
     title: portfolioConfig.name,
     description: portfolioConfig.description,
-    images: [`${portfolioConfig.seo.url}/og-image.png`],
+    images: [portfolioConfig.seo.ogImage],
     siteName: portfolioConfig.name,
   },
   twitter: {
     card: "summary_large_image",
     title: portfolioConfig.name,
     description: portfolioConfig.description,
-    images: [`${portfolioConfig.seo.url}/og-image.png`],
+    images: [portfolioConfig.seo.ogImage],
     creator: portfolioConfig.seo.twitterHandle,
   },
-  icons: {
-    icon: "/favicon.ico",
-  },
+
 };
 
 export default function RootLayout({
@@ -57,20 +55,24 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={cn(`${poppins.variable} ${rubik.variable}`)}>
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          <main
-            className={cn(
-              "flex flex-col relative break-words min-h-screen pt-20 pb-10 px-4 md:px-10 lg:px-20 xl:px-40",
-              "bg-white dark:bg-black",
-              "text-black dark:text-white"
-            )}
+        <ThemeProvider attribute="class" defaultTheme="dark" storageKey="sahil-portfolio-theme-v2" enableSystem>
+          <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:bg-background focus:p-4">Skip to content</a>
+          <Navbar />
+          <main id="main-content" tabIndex={-1}
+            className="site-main"
           >
-            {/* Background Grid and Mask */}
-            <div className="absolute inset-0 z-0 pointer-events-none bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:40px_40px] [mask-image:radial-gradient(ellipse_80%_80%_at_50%_50%,#000_70%,transparent_100%)]" />
-
             <div className="relative z-10 w-full">
-              <Navbar />
               {children}
+              <footer className="site-footer">
+                <p>{portfolioConfig.name} / {portfolioConfig.location}</p>
+                <div className="flex flex-wrap gap-5">
+                  <a href={`mailto:${portfolioConfig.email}`}>Email</a>
+                  <a href={portfolioConfig.socialLinks.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                  <a href="/more">Community</a>
+                  <a href="/sahilresume.pdf" download="Sahil-Gumber-Resume.pdf">Download resume</a>
+                </div>
+                <p className="template-credit">Built with components adapted from <a href="https://github.com/magicuidesign/portfolio" target="_blank" rel="noopener noreferrer">Magic UI Portfolio</a> by Dillion Verma.</p>
+              </footer>
             </div>
           </main>
         </ThemeProvider>

@@ -1,49 +1,15 @@
-import SocialLinks from "@/components/SocialLinks";
-import HeroTexts from "@/components/HeroTexts";
-import HeroImage from "@/components/HeroImage";
-import GithubBtn from "@/components/animation/GithubBtn";
-import DownLoadResumeBtn from "@/components/DownLoadResumeBtn";
-import FramerWrapper from "@/components/animation/FramerWrapper";
-
-export default function Home() {
-  return (
-    <div className="flex flex-col w-full gap-24 py-16 scroll-smooth">
-      {/* HERO SECTION - iPhone Card Style */}
-      <section className="min-h-[85vh] flex items-center justify-center p-4">
-        <FramerWrapper
-          className="w-full max-w-6xl relative overflow-hidden backdrop-blur-xl bg-white/40 dark:bg-black/40 border border-white/20 dark:border-white/10 rounded-[2rem] md:rounded-[3rem] p-6 md:p-16 shadow-2xl flex flex-col md:flex-row items-center justify-between gap-12"
-          y={0}
-          x={0}
-          scale={1}
-        >
-          {/* Background Decorative Gradient */}
-          <div className="absolute top-0 right-0 -mr-20 -mt-20 w-80 h-80 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
-
-          {/* LEFT SIDE CONTENT */}
-          <div className="relative z-10 w-full md:w-1/2 flex flex-col items-center md:items-start text-center md:text-left">
-            <HeroTexts />
-            <div className="h-fit w-full flex justify-center md:justify-start gap-4 mt-8">
-              <SocialLinks />
-            </div>
-            <FramerWrapper y={50} delay={1.1} className="mt-8">
-              <DownLoadResumeBtn />
-            </FramerWrapper>
-          </div>
-
-          {/* RIGHT SIDE IMAGE */}
-          <div className="relative z-10 w-full md:w-[45%] flex justify-center">
-            <div className="relative group w-full max-w-[400px]">
-              {/* Float effect */}
-              <div className="absolute -inset-1 bg-gradient-to-tr from-primary/20 to-primary/0 rounded-2xl blur opacity-25 group-hover:opacity-100 transition duration-1000 group-hover:duration-200"></div>
-              <HeroImage />
-            </div>
-          </div>
-        </FramerWrapper>
-      </section>
-
-      {/* GITHUB BUTTON */}
-      <GithubBtn />
-    </div>
-  );
-}
+import Link from "next/link";
+import Image from "next/image";
+import { Github, Linkedin, Mail, FileText, MapPin, Code2, Cpu, Smartphone } from "lucide-react";
+import ProjectCollection from "@/components/ProjectCollection";
+import { portfolioConfig as c } from "@/config/portfolio.config";
+export default function Home(){return <div className="portfolio-home">
+<section className="intro-stage" id="hero"><div className="intro-main"><div className="intro-eyebrow"><span className="tiny-square"/> SAHIL GUMBER <span className="intro-divider">/</span> DELHI, INDIA</div><h1>AI engineer.<br/><span>Full-stack</span><br/>developer.</h1><p className="intro-description">I build AI systems, web products, and mobile apps.<br/>Currently at <a href="#work">PsyTech</a>.</p><div className="intro-actions"><a href="/sahilresume.pdf" target="_blank" rel="noopener noreferrer" className="button-solid"><FileText size={16}/> View my resume</a><a href={`mailto:${c.email}`} className="button-quiet">Get in touch <span aria-hidden="true">+</span></a></div><div className="intro-social"><a href={c.socialLinks.github} target="_blank" rel="noopener noreferrer"><Github size={16}/> GitHub</a><a href={c.socialLinks.linkedin} target="_blank" rel="noopener noreferrer"><Linkedin size={16}/> LinkedIn</a></div></div><div className="intro-art"><div className="portrait-panel"><div className="portrait-grid"/><Image src="/hero.png" alt="Sahil Gumber" fill sizes="(max-width: 719px) 88vw, 42vw" priority/><div className="portrait-label"><span>THE PERSON BEHIND THE WORK</span><strong>Sahil Gumber</strong></div><span className="portrait-corner corner-top"/><span className="portrait-corner corner-bottom"/></div><div className="floating-stack"><Code2 size={18}/><span>Python / TypeScript / React Native</span></div><div className="portrait-caption"><MapPin size={12}/> 28.61 N, 77.20 E <span>BASED IN DELHI</span></div></div></section>
+<section className="impact-row" aria-label="Project results"><div className="impact-intro">A few things<br/>I&apos;ve worked on.</div><div><strong>100<span>+</span></strong><p>Logistics companies<br/>using TruckSarthi</p></div><div><strong>310</strong><p>Customer support<br/>benchmark cases</p></div><div><strong>1.5k<span>+</span></strong><p>Images shared on<br/>IndianSkyImages</p></div></section>
+<section id="projects" className="home-section"><div className="section-heading"><div><p className="eyebrow">SELECTED WORK</p><h2>Less talk.<br/><span className="soft-text">More shipped.</span></h2></div><p className="section-sidecopy">Personal projects, products built with teams,<br/>and websites for clients.</p></div><ProjectCollection/></section>
+<section id="about" className="home-section about-bento"><div className="about-main"><p className="eyebrow">ABOUT ME</p><h2>From the first API<br/>to the final screen.</h2><p>I work across backend services, AI integrations, and frontend development. At PsyTech, that includes Dharmik.ai and Taza.ai. Before that, I built fleet-management apps at KaptickVenture.</p><Link href="/about" className="underlined-link">More about me +</Link></div><div className="specialty-grid"><div><Cpu size={27}/><h3>AI systems</h3><p>LLMs, RAG, voice AI,<br/>and workflow automation.</p></div><div><Smartphone size={27}/><h3>Web & mobile</h3><p>React Native, Next.js,<br/>and the services behind them.</p></div></div></section>
+<section id="work" className="home-section"><div className="section-heading"><div><p className="eyebrow">EXPERIENCE</p><h2>Where I&apos;ve been.</h2></div><Link href="/experience" className="underlined-link">Full work history +</Link></div><div className="career-list">{c.experience.slice(0,4).map((job,i)=><details key={job.company} className="career-item" open={i===0}><summary><span className="career-monogram">{job.company.slice(0,2).toUpperCase()}</span><span className="career-title"><strong>{job.company}</strong><span>{job.role}</span></span><span className="career-period">{job.period}</span><span className="career-plus" aria-hidden="true">+</span></summary><p>{job.description}</p></details>)}</div></section>
+<section id="skills" className="home-section tools-section"><div><p className="eyebrow">THE TOOLKIT</p><h2>Tools I use.</h2><Link href="/skills" className="underlined-link">Full toolkit +</Link></div><div className="tool-cloud">{["Python","TypeScript","React Native","Next.js","FastAPI","Node.js","LLMs & RAG","AWS","PostgreSQL","MongoDB","Docker","Git"].map(t=><span key={t}>{t}</span>)}</div></section>
+<section id="education" className="education-strip"><span className="eyebrow">EDUCATION</span><div><h3>B.Tech in Computer Science</h3><p>Vivekananda Institute of Professional Studies / 2026</p></div><span className="education-score">8.0 <small>CGPA</small></span><Link href="/education" className="underlined-link">Details +</Link></section>
+<section id="contact" className="contact-finale"><p className="eyebrow">HAVE A ROLE OR PROJECT IN MIND?</p><div><h2>Let&apos;s talk<span>.</span></h2><a className="contact-round" href={`mailto:${c.email}`} aria-label="Email Sahil"><Mail size={34} strokeWidth={1.3}/></a></div><a href={`mailto:${c.email}`} className="finale-email">{c.email}</a><div className="finale-links"><a href={c.socialLinks.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a><a href={c.socialLinks.github} target="_blank" rel="noopener noreferrer">GitHub</a><Link href="/contact">Contact form</Link><a href="/sahilresume.pdf" download="Sahil-Gumber-Resume.pdf">Download resume</a></div></section>
+</div>}

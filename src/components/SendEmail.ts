@@ -1,40 +1,31 @@
+"use server";
 import { Resend } from "resend";
-import { redirect } from "next/navigation";
+import { portfolioConfig } from "@/config/portfolio.config";
 
-// Initialize Resend with API key from .env
-const resend = new Resend(process.env.RESEND_API_KEY);
-
-export const SendEmail = async (formdata: FormData) => {
-  const message = formdata.get("message");
+export async function SendEmail(formdata: FormData): Promise<{ success: boolean; message: string }> {
   const name = formdata.get("name");
-  const SenderEmail = formdata.get("SenderEmail");
-
-  if (!message || !name || !SenderEmail) {
-    return { error: "Please fill all required fields" };
+  const email = formdata.get("SenderEmail");
+  const message = formdata.get("message");
+  if (typeof name !== "string" || typeof email !== "string" || typeof message !== "string" ||
+    !name.trim() || name.length > 100 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254 ||
+    message.trim().length < 10 || message.length > 5000) {
+    return { success: false, message: "Please enter your name, a valid email, and a message between 10 and 5,000 characters." };
   }
-
-  // Choose recipient based on environment
-  const toEmail =
-    process.env.NODE_ENV === "development"
-      ? "sahilgumber13418@gmail.com" // only your verified email in dev/test mode
-      : "sahilgumber13418@gmail.com";    // real recipient in production
-
-  // Use your verified email as "from"
-  const fromEmail = "Contact Form <sahilgumber13418@gmail.com>";
-
+  if (!process.env.RESEND_API_KEY || !process.env.RESEND_FROM_EMAIL) {
+    return { success: false, message: "The contact form is temporarily unavailable. Please use the email link below." };
+  }
   try {
-    await resend.emails.send({
-      from: fromEmail,
-      to: toEmail,
-      subject: `${name} From Contact Form`,
-      reply_to: `${SenderEmail}`,
-      text: `Sender email: ${SenderEmail}\n\nMessage:\n${message}`,
+    const resend = new Resend(process.env.RESEND_API_KEY);
+    const result = await resend.emails.send({
+      from: process.env.RESEND_FROM_EMAIL,
+      to: portfolioConfig.email,
+      reply_to: email,
+      subject: `Portfolio message from ${name.trim()}`,
+      text: `Name: ${name.trim()}\nEmail: ${email}\n\n${message.trim()}`,
     });
-
-    // Redirect after successful send
-    return redirect("/");
-  } catch (error: any) {
-    console.error("Email sending failed:", error);
-    return { error: "Failed to send email. Please try again later." };
+    if (!result?.id) return { success: false, message: "Your message could not be sent. Please use the email link below." };
+    return { success: true, message: "Thanks! Your message has been sent." };
+  } catch {
+    return { success: false, message: "Your message could not be sent. Please try again or use the email link below." };
   }
-};
+}

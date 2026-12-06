@@ -58,3 +58,13 @@ import { portfolioConfig } from "@/config/portfolio.config";
 // Access configuration values
 const { name, title } = portfolioConfig;
 ```
+
+## Contact form
+
+Set `RESEND_API_KEY` and `RESEND_FROM_EMAIL` in `.env`. The sender must be an address on a domain verified with Resend (for example, `Portfolio <contact@your-domain.com>`). If either value is missing, the form displays an email fallback. Delivery errors stay visible and preserve the visitor's message.
+
+## Portfolio template attribution
+
+Adapted from [Magic UI Portfolio](https://github.com/magicuidesign/portfolio), by Dillion Verma, at commit `5ef12e4c8bd0de3e22e89c2181ee77a35925ec8b` (MIT). The license is retained in `licenses/MAGICUI-PORTFOLIO-LICENSE.txt`.
+
+The home page follows its profile, work, education, skills, projects, and contact structure. `src/components/project-card.tsx` and `src/components/magicui/blur-fade.tsx` are adapted upstream components. Changes preserve the existing Next.js/React/Tailwind versions, use the local portfolio config, provide direct resume/email links, add project category filters, and respect reduced motion. No conversion-rate claim is made; the design prioritizes a quick review of experience and work.

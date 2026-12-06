@@ -1,12 +1,10 @@
-import { School } from "lucide-react";
-
 export const portfolioConfig = {
   // Basic Information
   name: "Sahil Gumber",
-  title: "Full Stack Web & Mobile Developer",
-  title2: "Full Stack Developer",
+  title: "AI Engineer | Agentic Systems | Full-Stack Engineering",
+  title2: "AI & Full-Stack Engineer",
   description:
-    "Full Stack Developer focused on building fast, scalable, and user-centric web & mobile applications.",
+    "AI Engineer building agentic systems, conversational AI, and full-stack web and mobile applications.",
   location: "Delhi, India",
   email: "sahilgumber13418@gmail.com",
 
@@ -25,6 +23,10 @@ export const portfolioConfig = {
     twitterHandle: "@sahilgumber7_",
     keywords: [
       "Sahil Gumber",
+      "AI Engineer",
+      "Agentic Systems",
+      "RAG",
+      "FastAPI",
       "Full Stack Developer",
       "Web Developer",
       "Mobile App Developer",
@@ -52,7 +54,7 @@ export const portfolioConfig = {
   // About Information
   about: {
     bio:
-      "I'm a Full Stack Developer based in Delhi, India, passionate about building clean, performant, and scalable digital products. I work primarily with modern JavaScript frameworks like React, Next.js, and React Native, backed by tools such as Tailwind CSS, Supabase, MongoDB, and Firebase. I enjoy turning ideas into real-world products, contributing to open-source, and constantly learning new technologies to improve user experience and performance.",
+      "I'm an AI and Full-Stack Engineer based in Delhi, India. At PsyTech, I work on AI-powered applications, conversational AI, backend integrations, and workflow automation, including Dharmik.ai and Taza.ai. My experience spans end-to-end product development for EasyRent.ai and Proximate.app, fleet-management apps used by over 100 logistics companies, and policy-gated customer support systems built with LLMs and RAG. I build with Python, FastAPI, React Native, Next.js, Node.js, and AWS.",
     personalInfo: {
       language: "English, Hindi",
       nationality: "Indian",
@@ -63,13 +65,22 @@ export const portfolioConfig = {
   // Skills and Roles
   skills: {
     roles: [
+      "AI Engineer",
+      "Agentic Systems Developer",
       "Full Stack Developer",
+      "React Native Developer",
       "Freelancer",
-      "Creator",
-      "Open Source Contributor",
-      "Student",
+    ],
+    aiIntegrations: [
+      { name: "LLM Integration" },
+      { name: "AI Agents" },
+      { name: "RAG Pipelines" },
+      { name: "Voice AI" },
+      { name: "REST APIs" },
+      { name: "Workflow Automation" },
     ],
     programmingLanguages: [
+      { name: "SQL" },
       { name: "HTML5", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" },
       { name: "CSS3", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" },
       { name: "JavaScript", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" },
@@ -79,6 +90,9 @@ export const portfolioConfig = {
       { name: "Java", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" },
     ],
     frameworks: [
+      { name: "Node.js", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" },
+      { name: "Express.js", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg" },
+      { name: "FastAPI", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg" },
       { name: "React", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" },
       { name: "Next.js", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg" },
       { name: "React Native", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" },
@@ -87,6 +101,9 @@ export const portfolioConfig = {
       { name: "Bootstrap", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg" },
     ],
     tools: [
+      { name: "AWS" },
+      { name: "Docker", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" },
+      { name: "Vercel", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vercel/vercel-original.svg" },
       { name: "Git", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" },
       { name: "GitHub", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" },
       { name: "VS Code", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" },
@@ -100,92 +117,104 @@ export const portfolioConfig = {
   // Education
   education: [
     {
-      degree: "Senior Secondary School",
-      institution: "Bharti Public School",
-      location: "Delhi",
-      period: "2009 – 2022",
-      description:
-        "Completed Senior Secondary education with a strong foundation in Science and Mathematics.",
+        "degree": "Bachelor of Technology in Computer Science",
+        "institution": "Vivekananda Institute of Professional Studies",
+        "location": "Delhi",
+        "period": "2022 – 2026",
+        "description": "CGPA: 8.0. Coursework includes Data Structures & Algorithms, Object-Oriented Programming, Operating Systems, Database Management Systems, Computer Networks, Artificial Intelligence, and Machine Learning."
     },
     {
-      degree: "B.Tech in Computer Science",
-      institution: "Guru Gobind Singh Indraprastha University",
-      location: "Vivekanand Institute of Professional Studies, Delhi",
-      period: "2022 – 2026",
-      description:
-        "Currently pursuing B.Tech in Computer Science with a focus on software engineering, web development, and modern application architecture.",
-    },
-  ],
+        "degree": "Senior Secondary (Class XII)",
+        "institution": "Bharti Public School",
+        "location": "Delhi, India",
+        "period": "2022",
+        "description": "Completed Senior Secondary education with 88%."
+    }
+],
 
   // Experience
-    // Experience
   experience: [
     {
-      role: "Technical Intern",
-      company: "Get Max Value Pvt. Ltd.",
-      location: "Delhi",
-      period: "June 2024 – July 2024",
-      description:
-        "Contributed to frontend development tasks, assisted in software testing, and supported feature validation for client-facing web applications.",
+        "role": "AI Ops Engineer",
+        "company": "PsyTech",
+        "location": "Delhi",
+        "period": "February 2026 – Present",
+        "description": "Develop AI-powered mobile applications and integrate backend services, conversational AI, and application workflows for Dharmik.ai and Taza.ai. Build AI proof-of-concept demonstrations for government-sector use cases and marketing automations for enterprise clients. Work across the end-to-end product lifecycle of EasyRent.ai and Proximate.app."
     },
     {
-      role: "UI/UX & Chatbot Intern",
-      company: "QuickITR",
-      location: "Delhi",
-      period: "July 2024 – August 2024",
-      description:
-        "Designed UI/UX flows and developed an automated chatbot using Twilio and Python to improve customer interaction and support efficiency.",
+        "role": "Full Stack Developer",
+        "company": "KaptickVenture",
+        "location": "Delhi",
+        "period": "October 2025 – January 2026",
+        "description": "Built and deployed TruckSarthi and TruckSarthi Driver using React Native, Node.js, and AWS services, now used by over 100 logistics companies. Implemented a complete truck and driver management system with a modular architecture for maintainability and performance."
     },
     {
-      role: "React Native Intern",
-      company: "PYOP",
-      location: "Delhi",
-      period: "May 2025 – August 2025",
-      description:
-        "Developed and maintained cross-platform mobile applications using React Native, focusing on performance, UI consistency, and reusable components.",
+        "role": "Full Stack Developer",
+        "company": "PapayaGenie",
+        "location": "Delhi",
+        "period": "August 2025 – October 2025",
+        "description": "Worked on full-stack web development, building and integrating frontend features with backend APIs while ensuring scalability and clean architecture."
     },
     {
-      role: "Full Stack Developer",
-      company: "PapayaGenie",
-      location: "Delhi",
-      period: "August 2025 – October 2025",
-      description:
-        "Worked on full-stack web development, building and integrating frontend features with backend APIs while ensuring scalability and clean architecture.",
+        "role": "React Native Developer",
+        "company": "PYOP",
+        "location": "Delhi",
+        "period": "May 2025 – August 2025",
+        "description": "Developed the PYOP React Native mobile application, implementing authentication, event discovery, ticket-booking workflows, and Redux state management across the frontend and backend development lifecycle."
     },
     {
-      role: "Full Stack Mobile Developer",
-      company: "TruckSarthi",
-      location: "Delhi",
-      period: "October 2025 – January 2026",
-      description:
-        "Built and optimized mobile application features using React Native, collaborating closely with backend services for real-time data handling.",
+        "role": "UI/UX & Chatbot Intern",
+        "company": "QuickITR",
+        "location": "Delhi",
+        "period": "July 2024 – August 2024",
+        "description": "Designed UI/UX flows and developed an automated chatbot using Twilio and Python to improve customer interaction and support efficiency."
     },
     {
-      role: "Full Stack Mobile Developer",
-      company: "Psytech",
-      location: "Delhi",
-      period: "January 2026 – Present",
-      description:
-        "Currently developing scalable mobile and web solutions, handling end-to-end feature development from UI implementation to backend integration.",
-    },
-  ],
+        "role": "Technical Intern",
+        "company": "Get Max Value Pvt. Ltd.",
+        "location": "Delhi",
+        "period": "June 2024 – July 2024",
+        "description": "Contributed to frontend development tasks, assisted in software testing, and supported feature validation for client-facing web applications."
+    }
+],
 
   // Projects
   projects: [
     {
-      title: "indianskyimages",
-      description:
-        "A community-driven platform for sharing daily sky moments through images and videos, built with a modern full-stack architecture.",
-      tags: ["Next.js", "TypeScript", "Tailwind CSS", "Shadcn UI", "Supabase"],
-      link: "https://indianskyimages.vercel.app",
-    },
+      "title": "Customer Support Engine",
+      "description": "Built a policy-gated support engine using LLMs, RAG, and deterministic rules for refunds, returns, replacements, and order inquiries. Evaluation covers 310 benchmark cases, 60 adversarial cases, and 98 unit/integration tests, with 100% pass rates on the documented rules baseline and zero safety violations.",
+      "tags": [
+            "Python",
+            "FastAPI",
+            "LLMs",
+            "SQL",
+            "RAG",
+            "Pytest"
+      ],
+      "link": "https://github.com/Sahilgumber7/customer-support-fine"
+},
     {
-
-      title: "resume.io",
-      description: "A resume builder website that helps users create professional resumes with ATS templates.",
-      tags: ["Next.js", "TypeScript", "Tailwind CSS", "Shadcn UI"],
-      link: "https://resume-io-xi.vercel.app",
-    },
+      "title": "Resume.io",
+      "description": "An ATS-focused resume platform with real-time editing, customizable templates, PDF generation, and analytics. Includes an ML-based parsing pipeline supporting 25+ structured data fields.",
+      "tags": [
+            "Next.js",
+            "MongoDB",
+            "FastAPI",
+            "Machine Learning"
+      ],
+      "link": "https://resume-io-xi.vercel.app/"
+},
+    {
+      "title": "IndianSkyImages",
+      "description": "A geo-tagged image-sharing platform with interactive maps and over 1,500 submitted images. Processes 10+ image metadata attributes and uses ML-driven tagging across 5+ classification categories for location-aware discovery.",
+      "tags": [
+            "Next.js",
+            "MongoDB",
+            "Leaflet",
+            "Machine Learning"
+      ],
+      "link": "https://indian-sky-images.vercel.app"
+},
     {
       title: "Finatics",
       description:
@@ -196,7 +225,7 @@ export const portfolioConfig = {
     {
       title: "gigs.io",
       description:
-        "A  backend built platform for freelancers to showcase their work and find clients.",
+        "A backend platform for freelancers to showcase their work and find clients.",
       tags: ["Express", "TypeScript", "MongoDB"],
       link: "https://gigs-io.vercel.app",
     }
@@ -238,6 +267,36 @@ export const portfolioConfig = {
         "Designed a product-focused informational website explaining specifications and features of the Mediatek 9000 chipset.",
       tags: ["Freelancing", "Landing Page", "Tech Website"],
       link: "https://mediatek-beta.vercel.app", // add link if available
+    },
+  ],
+
+  professionalProjects: [
+    {
+      title: "TruckSarthi",
+      description: "Built and deployed fleet-management workflows at KaptickVenture, including a modular truck and driver management system. TruckSarthi and its companion driver app serve over 100 logistics companies.",
+      tags: ["React Native", "Node.js", "AWS"],
+      link: "https://play.google.com/store/apps/details?id=com.trucksarthi.app",
+    },
+    {
+      title: "TruckSarthi Driver",
+      description: "Developed the companion cross-platform driver application as part of the TruckSarthi fleet-management ecosystem at KaptickVenture.",
+      tags: ["React Native", "Node.js", "AWS"],
+      link: "https://play.google.com/store/apps/details?id=com.trucksarthi.driver",
+    },
+    {
+      title: "Dharmik.ai & Taza.ai",
+      description: "At PsyTech, contribute to AI-powered mobile applications, backend service integration, conversational AI capabilities, and application workflows.",
+      tags: ["Conversational AI", "Mobile Development", "Backend Integration"],
+    },
+    {
+      title: "EasyRent.ai & Proximate.app",
+      description: "Work across the end-to-end product lifecycle of both products as part of the PsyTech engineering team.",
+      tags: ["Product Development", "Full Stack"],
+    },
+    {
+      title: "PYOP",
+      description: "Developed the React Native application with authentication, event discovery, ticket booking, and Redux state management, collaborating across frontend and backend development.",
+      tags: ["React Native", "Redux", "REST APIs"],
     },
   ],
 
