@@ -63,6 +63,14 @@ const { name, title } = portfolioConfig;
 
 Set `RESEND_API_KEY` and `RESEND_FROM_EMAIL` in `.env`. The sender must be an address on a domain verified with Resend (for example, `Portfolio <contact@your-domain.com>`). If either value is missing, the form displays an email fallback. Delivery errors stay visible and preserve the visitor's message.
 
+## Design previews
+
+- `/preview` compares two homepage directions.
+- `/preview/a` is the cinematic blue direction.
+- `/preview/b` is the dark editorial direction.
+
+The previews use the same portfolio configuration and are excluded from search indexing. The existing homepage remains at `/` until a direction is chosen.
+
 ## Portfolio template attribution
 
 Adapted from [Magic UI Portfolio](https://github.com/magicuidesign/portfolio), by Dillion Verma, at commit `5ef12e4c8bd0de3e22e89c2181ee77a35925ec8b` (MIT). The license is retained in `licenses/MAGICUI-PORTFOLIO-LICENSE.txt`.
