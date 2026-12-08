@@ -70,15 +70,6 @@ const work = [
     tags: ["Web", "Product UI", "Forms"],
     url: "https://resume-io-xi.vercel.app/",
   },
-  {
-    name: "IndianSkyImages",
-    type: "Photo community",
-    description: "A gallery with search controls for browsing sky photos by place and date.",
-    image: "/projects/sky-gallery.png",
-    alt: "IndianSkyImages gallery with search controls and photo grid",
-    tags: ["Web", "Gallery", "Search"],
-    url: "https://indianskyimages.vercel.app/",
-  },
 ];
 
 export default function Designs() {
