@@ -120,7 +120,7 @@ export const portfolioConfig = {
         "degree": "Bachelor of Technology in Computer Science",
         "institution": "Vivekananda Institute of Professional Studies",
         "location": "Delhi",
-        "period": "2022 – 2026",
+        "period": "2022 to 2026",
         "description": "CGPA: 8.0. Coursework includes Data Structures & Algorithms, Object-Oriented Programming, Operating Systems, Database Management Systems, Computer Networks, Artificial Intelligence, and Machine Learning."
     },
     {
@@ -138,42 +138,42 @@ export const portfolioConfig = {
         "role": "AI Ops Engineer",
         "company": "PsyTech",
         "location": "Delhi",
-        "period": "February 2026 – Present",
+        "period": "February 2026 to Present",
         "description": "Develop AI-powered mobile applications and integrate backend services, conversational AI, and application workflows for Dharmik.ai and Taza.ai. Build AI proof-of-concept demonstrations for government-sector use cases and marketing automations for enterprise clients. Work across the end-to-end product lifecycle of EasyRent.ai and Proximate.app."
     },
     {
         "role": "Full Stack Developer",
         "company": "KaptickVenture",
         "location": "Delhi",
-        "period": "October 2025 – January 2026",
+        "period": "October 2025 to January 2026",
         "description": "Built and deployed TruckSarthi and TruckSarthi Driver using React Native, Node.js, and AWS services, now used by over 100 logistics companies. Implemented a complete truck and driver management system with a modular architecture for maintainability and performance."
     },
     {
         "role": "Full Stack Developer",
         "company": "PapayaGenie",
         "location": "Delhi",
-        "period": "August 2025 – October 2025",
+        "period": "August 2025 to October 2025",
         "description": "Worked on full-stack web development, building and integrating frontend features with backend APIs while ensuring scalability and clean architecture."
     },
     {
         "role": "React Native Developer",
         "company": "PYOP",
         "location": "Delhi",
-        "period": "May 2025 – August 2025",
+        "period": "May 2025 to August 2025",
         "description": "Developed the PYOP React Native mobile application, implementing authentication, event discovery, ticket-booking workflows, and Redux state management across the frontend and backend development lifecycle."
     },
     {
         "role": "UI/UX & Chatbot Intern",
         "company": "QuickITR",
         "location": "Delhi",
-        "period": "July 2024 – August 2024",
+        "period": "July 2024 to August 2024",
         "description": "Designed UI/UX flows and developed an automated chatbot using Twilio and Python to improve customer interaction and support efficiency."
     },
     {
         "role": "Technical Intern",
         "company": "Get Max Value Pvt. Ltd.",
         "location": "Delhi",
-        "period": "June 2024 – July 2024",
+        "period": "June 2024 to July 2024",
         "description": "Contributed to frontend development tasks, assisted in software testing, and supported feature validation for client-facing web applications."
     }
 ],
@@ -234,7 +234,7 @@ export const portfolioConfig = {
     // Client Work
   clientProjects: [
     {
-      title: "QuickITR – Landing Page",
+      title: "QuickITR Landing Page",
       description:
         "Designed and developed a responsive, SEO-optimized landing page for a tax filing platform.",
       tags: ["Freelancing", "Next.js", "Tailwind CSS"],
