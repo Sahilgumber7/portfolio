@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#f0efe9"/>
+  <circle cx="1064" cy="130" r="74" fill="none" stroke="#789545" stroke-width="2"/>
+  <text x="1064" y="124" fill="#597e32" font-family="Arial, sans-serif" font-size="18" text-anchor="middle">DESIGN</text>
+  <text x="1064" y="150" fill="#597e32" font-family="Arial, sans-serif" font-size="18" text-anchor="middle">× CODE</text>
+  <text x="72" y="88" fill="#597e32" font-family="Arial, sans-serif" font-size="24" font-weight="700">SG.</text>
+  <text x="72" y="276" fill="#171b18" font-family="Arial, sans-serif" font-size="104" font-weight="700" letter-spacing="-6">UI Portfolio</text>
+  <text x="72" y="361" fill="#789545" font-family="Arial, sans-serif" font-size="46">Sahil Gumber</text>
+  <text x="72" y="426" fill="#4a554c" font-family="Arial, sans-serif" font-size="27">Websites · product interfaces · mobile experiences</text>
+  <rect x="72" y="543" width="1056" height="3" fill="#789545"/>
+</svg>

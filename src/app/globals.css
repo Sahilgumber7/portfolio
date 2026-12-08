@@ -401,3 +401,11 @@ body { font-size: 16px; overflow-x: hidden; }
  .contact-finale { padding-top: 80px; }.contact-finale h2 { font-size: clamp(70px, 22vw, 100px); }.contact-round { width: 74px; }.finale-links { gap: 20px; }
  .site-footer { align-items: flex-start; }
 }
+
+/* Chosen editorial homepage */
+.b-greeting-art { width: 220px; height: 215px; flex: 0 0 220px; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; overflow: hidden; background: radial-gradient(circle at 50% 60%,#133337,#080b0e 70%); border-inline: 1px solid #ffffff19; }
+.b-greeting-art:before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(#6be5dd15 1px,transparent 1px),linear-gradient(90deg,#6be5dd15 1px,transparent 1px); background-size: 23px 23px; mask-image: radial-gradient(circle,#000,transparent 75%); }
+.b-greeting-art>span { position: relative; z-index: 1; font-size: 82px; font-weight: 800; letter-spacing: -.12em; line-height: 1; }.b-greeting-art>span span { color: #55d9c9; }
+.b-greeting-art small { position: relative; z-index: 1; color: #8ab5b4; font: 9px monospace; letter-spacing: .1em; }
+.variant-b .b-topbar a { white-space: nowrap; }
+@media(max-width:760px) { .b-greeting-art { width: 145px; height: 170px; flex-basis: 145px; }.b-greeting-art>span { font-size: 58px; }.b-greeting-art small { font-size: 6px; } }

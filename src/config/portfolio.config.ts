@@ -19,7 +19,7 @@ export const portfolioConfig = {
   // SEO Information
   seo: {
     url: "https://sahilgumber7.vercel.app",
-    ogImage: "https://sahilgumber7.vercel.app/og-image.png",
+    ogImage: "https://sahilgumber7.vercel.app/og-card.png",
     twitterHandle: "@sahilgumber7_",
     keywords: [
       "Sahil Gumber",

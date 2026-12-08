@@ -68,6 +68,7 @@ export default function RootLayout({
                 <div className="flex flex-wrap gap-5">
                   <a href={`mailto:${portfolioConfig.email}`}>Email</a>
                   <a href={portfolioConfig.socialLinks.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                  <a href="/designs">UI portfolio</a>
                   <a href="/more">Community</a>
                   <a href="/sahilresume.pdf" download="Sahil-Gumber-Resume.pdf">Download resume</a>
                 </div>

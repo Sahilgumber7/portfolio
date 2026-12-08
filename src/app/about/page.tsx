@@ -1,6 +1,5 @@
-import type {Metadata} from "next";
-import Link from "next/link";
-import Image from "next/image";
-import PageIntro from "@/components/PageIntro";
-export const metadata:Metadata={title:"About"};
-export default function About(){return <div className="inner-page"><PageIntro eyebrow="A LITTLE CONTEXT" title="Sahil Gumber"/><div className="about-grid"><div className="about-photo"><Image src="/hero.png" alt="Sahil Gumber in Delhi" fill sizes="(max-width: 719px) 90vw, 46vw"/><span>DELHI, INDIA / 28.61 N</span></div><div className="about-story"><p className="eyebrow">AI & FULL-STACK ENGINEER</p><h2>From the backend<br/>to the screen.</h2><p>I build AI systems, web products, and mobile applications. My work includes conversational AI, policy-gated customer support, and fleet-management software.</p><p>At PsyTech, I work on Dharmik.ai and Taza.ai, alongside the product lifecycle of EasyRent.ai and Proximate.app. Previously, I built TruckSarthi and TruckSarthi Driver at KaptickVenture.</p><div className="detail-grid"><div><span>EDUCATION</span><p>B.Tech, Computer Science<br/>VIPS / 2026</p></div><div><span>LANGUAGES</span><p>English & Hindi</p></div></div><Link href="/experience" className="action-primary">Work history <span>+</span></Link><a href="/sahilresume.pdf" className="text-link" target="_blank" rel="noopener noreferrer">Resume PDF</a></div></div></div>}
+import { redirect } from "next/navigation";
+
+export default function About() {
+  redirect("/#b-about");
+}
